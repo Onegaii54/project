@@ -1,3 +1,4 @@
-git remote add origin https://github.com/Onegaii54/project.git
-git branch -M main
-git push -u origin main
+git add . == will all file changes
+git status == check chages (red = )
+git commit -m "initial commit"
+git push origin master
