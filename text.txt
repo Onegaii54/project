@@ -1,4 +1,24 @@
-git add . == will all file changes
-git status == check chages (red = )
+git add . == save all changes
+git status == check chages (red = hindi pa nasave / green pag na save na sa github)
 git commit -m "initial commit"
-git push origin master
+git push origin main \\ gamit ko ngayon
+git rebase main \\ para updated sa lahat ng nabago
+git checkout project2 \\ inshort pag palit ng folder
+
+
+model 
+-representtation of data and business logic 
+-database table name & columns
+
+
+view -
+-UI
+    -blade
+    -vue
+
+controller 
+    -POST, PUT, GET
+    -Validation
+
+Routes
+    -Url facebook.com/store
