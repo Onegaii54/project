@@ -11,7 +11,7 @@
     <div ></div>
 
     <template>
-  <h1 style="color: blue;">Hello from Vue!</h1>
+  <h1 style="color: blue;">Hello from testing!</h1>
 </template>
 
 <script>

@@ -9,17 +9,24 @@
       <h1 class="text-3xl font-bold text-blue-600">
         🎉 Hello from Vue inside Laravel!
       </h1>
-
-
-      <p class="mt-4">
-        This is rendered by <strong>App.vue</strong>.
-      </p>
-    <v-btn class="mt-4" color="success" @click="count++">
-        You clicked me {{ count }} times.
-      </v-btn>
+        <v-app>
+    <v-app-bar color="primary" dark>
+      <v-app-bar-title>My Vuetify App</v-app-bar-title>
+    </v-app-bar>
+  </v-app>
     </main>
-    <Footer />
-
+    <main class="p-6 text-center">
+      <h1 class="text-3xl font-bold text-blue-600">
+        🎉 You clicked me {{ count }} times.
+      </h1>
+        <v-btn
+                color="primary"
+                class="rounded-xl font-bold"
+                @click="count++">
+            <slot>Click moko</slot>
+        </v-btn>
+    </main>
+<Footer />
   </div>
 </template>
 

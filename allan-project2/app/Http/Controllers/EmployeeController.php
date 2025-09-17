@@ -11,8 +11,11 @@ class EmployeeController extends Controller
      */
     public function index()
     {
+        $employees=Employee::all();
+        // dd($employees); // for testing purposes lang to
+
         //GET
-        return view('employees.index');
+        return view('employees.index', compact('employees'));
     }    /** Show the form for creating a new resource.
      */
     public function create()
@@ -23,12 +26,24 @@ class EmployeeController extends Controller
      */
     public function store(Request $request)
     {
+
+            $request->validate([
+                'first_name' => 'required|string|max:50',
+                'last_name' => 'required|string|max:50',
+                'email'=> 'required|email|unique:employees,email|max:100',
+            ]);
+
+
+
+
+
+        // dd($request->all()); // bagong dinagdag eto yung tester kung narereseceive ba yung data mula sa form
         //POST
         // INsERT INTO employees (name, email, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?)
         $employee = Employee::create([
-            'name' => $request->name,
+            'first_name' => $request->first_name               ,
+            'last_name' => $request->last_name,
             'email' => $request->email,
-            'position' => $request->position,
         ]);
 
         // check if employee was created
@@ -53,10 +68,17 @@ class EmployeeController extends Controller
      */
     public function update(Request $request, Employee $employee)
     {
+        $request->validate([
+                'first_name' => 'required|string|max:50',
+                'last_name' => 'required|string|max:50',
+                'email'=> 'required|email|unique:employees,email|max:100',
+            ]);
         //PUT/PATCH
         $employee = tap($employee)->update([
-            'name' => $request->name,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
             'email' => $request->email,
+
         ]);
 
         // check if employee was updated
